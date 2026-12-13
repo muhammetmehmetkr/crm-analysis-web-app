@@ -1,4 +1,14 @@
-# Customer Segmentation and Analysis with Business Intelligence
+## Setup Project
+
+```
+python -m venv venv
+```
+
+```
+pip install -r requirements.txt
+```
+
+## Customer Segmentation and Analysis with Business Intelligence
 
 An interactive customer analytics web application combining **RFM-based customer segmentation, Customer Lifetime Value (CLV) prediction, and Business Intelligence dashboards**.
 

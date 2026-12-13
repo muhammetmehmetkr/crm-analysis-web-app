@@ -46,8 +46,8 @@ if selected == 'Expected CLV':
     if 'results' not in st.session_state:
         st.session_state['results'] = {'bgf_result': None, 'ggf_result': None, 'cltv_value': None}
 
-    bgf_model = joblib.load(r'C:\Users\muham\OneDrive\Masaüstü\web\model\bg_nbd_model.joblib')
-    ggf_model = joblib.load(r'C:\Users\muham\OneDrive\Masaüstü\web\model\gg_model.joblib')
+    bgf_model = joblib.load("model/bg_nbd_model.joblib")
+    ggf_model = joblib.load("model/gg_model.joblib")
 
     st.session_state.inputs['expected_week'] = st.slider('Expected Week', 1, 24)
     st.session_state.inputs['T'] = st.number_input('Customer Age (Weekly)', min_value=0.0, step=0.1)
@@ -64,7 +64,8 @@ if selected == 'Expected CLV':
             justify-content: space-between;
         }
         .stButton button {
-            width: 75%;
+            width: auto;
+            padding: 0.5rem 1rem;
         }
         </style>
         """,
@@ -77,14 +78,16 @@ if selected == 'Expected CLV':
         if st.button("Clear"):
             st.session_state['inputs'] = {'expected_week': 1, 'recency': 0, 'frequency': 2, 'monetary': 0, 'T': 0}
             st.session_state['results'] = {'bgf_result': None, 'ggf_result': None, 'cltv_value': None}
-            st.experimental_rerun()
+            st.rerun()
 
     with col2:
         if st.button("Calculate"):
-            st.session_state.results['bgf_result'] = bgf_model.predict(st.session_state.inputs['expected_week'],
+            st.session_state.results['bgf_result'] = bgf_model.predict(
+                                                                       st.session_state.inputs['expected_week'],
                                                                        st.session_state.inputs['frequency'],
                                                                        st.session_state.inputs['recency'],
-                                                                       st.session_state.inputs['T'])
+                                                                       st.session_state.inputs['T']
+                                                                       )
             st.session_state.results['ggf_result'] = ggf_model.conditional_expected_average_profit(st.session_state.inputs['frequency'],
                                                                                                     st.session_state.inputs['monetary'])
 
@@ -122,8 +125,9 @@ if selected == 'Information':
         """
     )
 
-    st.image(r"C:\Users\muham\OneDrive\Masaüstü\web\pictures\1.png", caption="Process of get data output")
+    
+    st.image("images/export_data.png", caption="Data output process")
     st.write('\n')
     st.write('\n')
     st.write('\n')
-    st.image(r"C:\Users\muham\OneDrive\Masaüstü\web\pictures\2.png", caption="File format selection process")
+    st.image("images/output_data.png", caption="File format selection")

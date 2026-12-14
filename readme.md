@@ -17,17 +17,9 @@ crm-analysis-web-app/
 │   ├── raw data and RFM.ipynb
 │   └── Expected CLV.ipynb
 │
-├── images/
-│   ├── architecture.png
-│   ├── calculation.png
-│   ├── powerbi.png
-│   └── project-architecture.png
-│
-├── Power BI Report/
-│   ├── Final Power BI file.pbix
-│   └── Final Power BI Report.pdf
-│
 ├── app.py
+├── images/
+├── Power BI Report/
 ├── requirements.txt
 └── README.md
 ```

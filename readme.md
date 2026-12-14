@@ -1,11 +1,31 @@
-## Setup Project
+## Project Structure
 
 ```
+crm-analysis-web-app/
+├── model/
+│   ├── gg_model.joblib
+│   └── bg_nbd_model.joblib
+├── notebooks/
+│   ├── raw data and RFM.ipynb
+│   └── Expected CLV.ipynb
+├── images/
+├── app.py
+├── requirements.txt
+└── README.md
+```
+
+## Setup Project
+
+```powershell
 python -m venv venv
 ```
 
-```
+```powershell
 pip install -r requirements.txt
+```
+
+```powershell
+python -m streamlit run app.py  
 ```
 
 ## Customer Segmentation and Analysis with Business Intelligence
